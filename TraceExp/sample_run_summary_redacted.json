@@ -1,0 +1,56 @@
+{
+  "tx": {
+    "chain": "bsc",
+    "chain_id": 56,
+    "tx_hash": "0xREDACTED",
+    "block_number": 12345678,
+    "attacker": "0xATTACKER_REDACTED"
+  },
+  "pipeline": {
+    "status": "complete",
+    "stage_durations": {
+      "stage_4_1": "7.1s",
+      "stage_4_2": "0.2s",
+      "stage_4_3": "31.1s",
+      "stage_4_4": "7m31s",
+      "stage_4_5": "1m51s",
+      "stage_5_1": "4m37s"
+    }
+  },
+  "poc_reproduction": {
+    "source_of_truth": "pipeline/agent_poc/result.json",
+    "status": "pass",
+    "forge_test_passed": true,
+    "profit_token": "0xTOKEN_REDACTED",
+    "profit_delta_raw": "17999880000",
+    "blocker_reason": null
+  },
+  "llm_usage": {
+    "stage_4_4": {
+      "input": 1234567,
+      "cached_input": 1200000,
+      "output": 34567,
+      "total": 1269134
+    },
+    "stage_4_5": {
+      "input": 98765,
+      "cached_input": 90000,
+      "output": 4321,
+      "total": 103086
+    }
+  },
+  "rca": {
+    "source_of_truth": "pipeline/vuln_analysis/report.json",
+    "analysis_status": "complete",
+    "root_cause_confidence": "high",
+    "patch_direction": "Validate authority and amount semantics before executing the external transfer path."
+  },
+  "outputs": {
+    "human_report": "final/REPORT.md",
+    "machine_summary": "final/run_summary.json",
+    "foundry_poc": "pipeline/agent_poc/foundry/test/AttackTest.t.sol",
+    "attack_flow": "pipeline/agent_poc/attack_flow.md",
+    "rca_reasoning": "pipeline/vuln_analysis/REASONING.md"
+  }
+}
+
